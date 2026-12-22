@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PY32T020F45U7-B（QFN20）引脚功能核对图 · 数据手册 V2.2</title>
+<style>
+:root{
+  --bg:#edf1f4;
+  --grid:#dfe6ec;
+  --panel:#ffffff;
+  --panel-2:#f6f8fa;
+  --panel-3:#eef2f5;
+  --line:#d3dce4;
+  --line-strong:#b6c2cf;
+  --ink:#121b24;
+  --ink-2:#3c4a59;
+  --muted:#5b6b7b;
+  --accent:#0d6f83;
+  --accent-deep:#0a5a6a;
+  --accent-soft:#e2f1f4;
+  --ok:#1c7048;
+  --ok-soft:#e6f4ec;
+  --warn:#8a5a00;
+  --warn-soft:#fdf3e0;
+  --bad:#b02a20;
+  --bad-soft:#fdeceb;
+  --r:6px;
+  --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Segoe UI",sans-serif;
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular",Menlo,"Courier New",monospace;
+  --shadow:0 1px 2px rgba(18,27,36,.06),0 8px 24px -18px rgba(18,27,36,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font:16px/1.6 var(--sans);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(to right,var(--grid) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  background-attachment:fixed;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--accent-deep)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:80;background:#fff;padding:10px 14px;border-radius:var(--r);border:2px solid var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1500px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.brand b{font-size:17px;letter-spacing:.01em}
+.brand span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.topbar .spacer{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line-strong);background:var(--panel);border-radius:var(--r);cursor:pointer;font-size:14px;font-weight:600}
+.tbtn:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.tbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1500px;margin:0 auto;padding:22px 24px 56px}
+.hero{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-size:clamp(21px,2.3vw,28px);line-height:1.25;letter-spacing:.01em}
+.hero h1 em{font-style:normal;font-family:var(--mono);font-size:.92em;color:var(--accent-deep)}
+.hero .sub{color:var(--ink-2);font-size:15px;margin-top:6px;max-width:76ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2)}
+.pill b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.pill.warn{border-color:#e7cf9a;background:var(--warn-soft);color:#6d4700}
+
+.progress{min-width:264px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.progress .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.progress .k{font-size:13px;color:var(--muted)}
+.progress .v{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.progress .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.bar{height:6px;border-radius:3px;background:var(--panel-3);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s ease-out}
+.progress .legend{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.progress .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:1px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:18px 18px 20px;min-width:0}
+.card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{font-size:16px;letter-spacing:.01em}
+.card-head .hint{font-size:13px;color:var(--muted)}
+.card + .card{margin-top:20px}
+.grid > .card + .card{margin-top:0}
+
+/* ---------- package ---------- */
+.pkg-wrap{display:flex;justify-content:center;padding:2px 0 4px}
+svg#pkg{width:100%;max-width:660px;height:auto;display:block;overflow:visible}
+.pad{cursor:pointer;outline:none}
+.pad rect{fill:#f3f6f9;stroke:var(--line-strong);stroke-width:1;transition:fill .15s,stroke .15s}
+.pad .num{fill:var(--ink);font-family:var(--mono);font-size:13px;font-weight:700;pointer-events:none}
+.pad .lbl{fill:var(--ink-2);font-family:var(--mono);font-size:14px;font-weight:600;pointer-events:none}
+.pad:hover rect{fill:#e7f0f3;stroke:var(--accent)}
+.pad:focus-visible rect{stroke:var(--accent);stroke-width:3;stroke-dasharray:4 3}
+.pad.is-cfg rect{fill:#e6f4ec;stroke:var(--ok);stroke-width:2}
+.pad.is-sel rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.pad.is-sel .lbl{fill:var(--accent-deep)}
+.pad.is-conflict rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:3}
+.pad.is-dim{opacity:.26}
+.pad.is-search rect{stroke:#1d4ed8;stroke-width:2}
+.pad.is-spec rect,.epad.is-spec rect{stroke:var(--spec,var(--accent));stroke-width:2.5}
+.chipline{fill:#fbfcfd;stroke:var(--line-strong);stroke-width:1.5}
+.chiptxt{fill:var(--ink);font-family:var(--mono);font-size:19px;font-weight:700;text-anchor:middle;letter-spacing:.04em}
+.chipsub{fill:var(--muted);font-family:var(--mono);font-size:11.5px;text-anchor:middle;letter-spacing:.12em}
+.epad{cursor:pointer;outline:none}
+.epad rect{fill:#f2f7f3;stroke:#8fae9c;stroke-width:1.5;stroke-dasharray:6 4}
+.epad:hover rect{stroke:var(--ok);fill:#e8f3ec}
+.epad:focus-visible rect{stroke:var(--ok);stroke-width:3}
+.epad.is-sel rect{stroke:var(--accent);stroke-width:2.5;fill:var(--accent-soft)}
+.epad.is-dim{opacity:.26}
+.epad.is-search rect{stroke:#1d4ed8;stroke-width:2.5}
+.epad .et{fill:var(--ok);font-family:var(--mono);font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none}
+.epad .es{fill:var(--muted);font-size:10.5px;text-anchor:middle;pointer-events:none}
+.pin1{fill:var(--accent)}
+.viewtag{fill:#93a2b1;font-size:10.5px;text-anchor:middle;letter-spacing:.18em}
+.route{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 6;opacity:.85}
+@media (prefers-reduced-motion:no-preference){
+  .route{animation:dash 1.1s linear infinite}
+}
+@keyframes dash{to{stroke-dashoffset:-26}}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);font-size:13px;color:var(--ink-2);cursor:pointer}
+.chip:hover{border-color:var(--line-strong);background:#eef3f6}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep);font-weight:600}
+.chip .dot{width:9px;height:9px;border-radius:2px;flex:none}
+.chip .cnt{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.chip[aria-pressed="true"] .cnt{color:var(--accent-deep)}
+.subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.subhead h3{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.linkbtn{background:none;border:0;padding:4px 2px;font-size:13px;color:var(--accent-deep);cursor:pointer;border-bottom:1px solid transparent}
+.linkbtn:hover{border-bottom-color:var(--accent-deep)}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.searchrow{display:flex;gap:8px;margin-top:8px}
+.field{flex:1;min-width:0}
+.field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
+input[type=text],input[type=search],select,textarea{
+  width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);
+  border-radius:var(--r);padding:9px 10px;font-family:var(--sans);font-size:15px;outline:none;min-height:42px;
+}
+input[type=search]{font-family:var(--mono);font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,111,131,.15)}
+textarea{resize:vertical;line-height:1.55;font-size:14px;min-height:70px}
+.searchhint{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+.searchhint b{color:var(--ink);font-weight:600}
+.hintline{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.55}
+
+/* ---------- detail ---------- */
+.detail-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.d-pin{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:3px 8px;border-radius:4px}
+.d-name{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.01em}
+.d-port{font-family:var(--mono);font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:2px 7px;background:var(--panel-2)}
+.d-type{font-size:12px;color:var(--muted)}
+.spec{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid;font-weight:600}
+.detail-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;color:var(--muted);text-align:center;border:1px dashed var(--line-strong);border-radius:8px;padding:24px}
+.detail-empty b{color:var(--ink-2);font-size:15px}
+.fgroup{margin-top:16px}
+.fgroup h4{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:8px;text-transform:uppercase}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;padding:5px 9px;border-radius:4px;border:1px solid;background:#fff;line-height:1.35}
+.fchip .dot{width:7px;height:7px;border-radius:1px;flex:none}
+.fchip .cat{font-family:var(--sans);font-size:10.5px;opacity:.85}
+.notes{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.note{display:flex;gap:9px;font-size:14px;line-height:1.6;padding:9px 11px;background:var(--warn-soft);border:1px solid #ecd8ac;border-radius:var(--r)}
+.note b{flex:none;color:#6d4700}
+.note.info{background:var(--panel-2);border-color:var(--line);color:var(--ink-2)}
+.note.info b{color:var(--accent-deep)}
+
+.review{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.review .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.review h4{font-size:13px;letter-spacing:.02em;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.seg button{min-height:38px;padding:0 13px;border:0;border-right:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--panel-3)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.seg button[aria-pressed="true"]{background:var(--ok);color:#fff;font-weight:600}
+.seg button[data-st="q"][aria-pressed="true"]{background:var(--warn);color:#fff}
+.seg button[data-st="todo"][aria-pressed="true"]{background:#5b6b7b;color:#fff}
+.navrow{display:flex;gap:8px;margin-top:10px}
+.navrow .tbtn{min-height:36px;padding:0 10px;font-size:13px}
+
+/* ---------- allocation ---------- */
+.alloc-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.opt{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.opt .field{flex:none;min-width:220px}
+.opt select{min-height:40px;font-size:14px}
+.alloc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 28px;margin-top:6px}
+.alloc-row{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.alloc-row:last-child{border-bottom:0}
+.alloc-row .lb{font-size:14px;font-weight:600}
+.alloc-row .lb small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+.alloc-row select{min-height:40px;font-size:14px;font-family:var(--sans)}
+.verdict{margin-top:14px;border-radius:var(--r);border:1px solid;padding:11px 13px;font-size:14px;line-height:1.6}
+.verdict.ok{background:var(--ok-soft);border-color:#a9d3ba;color:#185f3d}
+.verdict.warn{background:var(--warn-soft);border-color:#e7cf9a;color:#6d4700}
+.verdict.bad{background:var(--bad-soft);border-color:#e6b3ae;color:#8a1f17}
+.verdict b{display:block;margin-bottom:3px}
+.verdict ul{margin:4px 0 0;padding-left:18px}
+.summary{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.summary b{font-family:var(--mono);font-size:15px;color:var(--ink);font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- table ---------- */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);max-height:640px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+thead th{position:sticky;top:0;z-index:2;background:var(--panel-2);text-align:left;font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+thead th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+thead th button:hover{color:var(--accent-deep)}
+thead th button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f7fafb}
+tbody tr.is-dim td{opacity:.45}
+tbody tr.is-sel td{background:var(--accent-soft)}
+tbody tr.is-conflict td{background:var(--bad-soft)}
+tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+td.pin{font-family:var(--mono);font-weight:700;color:var(--accent-deep);white-space:nowrap;width:52px}
+td.port{font-family:var(--mono);font-weight:600;white-space:nowrap}
+td.port small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
+td.fn{font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--ink-2);min-width:260px}
+td.st{white-space:nowrap;width:92px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid}
+.badge.ok{color:var(--ok);border-color:#a9d3ba;background:var(--ok-soft)}
+.badge.q{color:var(--warn);border-color:#e7cf9a;background:var(--warn-soft)}
+.badge.todo{color:var(--muted);border-color:var(--line);background:var(--panel-2)}
+.mini{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:1px 5px;border-radius:3px;margin:1px 3px 1px 0;white-space:nowrap;background:var(--panel-3);color:var(--ink-2)}
+.mini.extra{background:#fff;border:1px solid var(--line)}
+
+/* ---------- review list ---------- */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:4px}
+.check{display:flex;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);font-size:14px;line-height:1.6}
+.check .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--warn);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.check b{display:block;color:var(--ink);margin-bottom:2px}
+.check span{color:var(--ink-2)}
+.src{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+.src code{font-family:var(--mono);font-size:12px;background:var(--panel-3);padding:1px 5px;border-radius:3px;color:var(--ink-2)}
+
+footer{max-width:1500px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13px;line-height:1.7}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:#121b24;color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  .alloc-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+}
+@media (max-width:640px){
+  .wrap{padding:16px 14px 44px}
+  .topbar-in{padding:8px 14px}
+  .brand span{display:none}
+  .hero{gap:16px}
+  .progress{width:100%}
+  .card{padding:14px 13px 16px}
+  svg#pkg{max-width:100%}
+  .d-name{font-size:22px}
+  .alloc-row{grid-template-columns:1fr;gap:6px}
+  .searchrow{flex-direction:column}
+  .tbtn{min-height:44px}
+  .chip{min-height:38px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.actions,.seg,.navrow,.searchrow,.filters,.subhead,.toast,.hintline,.linkbtn,.searchhint{display:none !important}
+  .card,.progress{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .wrap{max-width:none;padding:0}
+  .hero{margin-bottom:10px}
+  .route{animation:none}
+  table{font-size:11px}
+  .tablewrap{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <b>PY32T020F45U7-B 引脚核对</b>
+      <span>QFN20 · V2.2</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="tbtn" type="button" id="btnPrint">打印 / 存 PDF</button>
+    <button class="tbtn primary" type="button" id="btnReport">导出核对报告</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>PY32T020F45U7-B（QFN20）引脚功能核对图 <em>20-pin · F4xU7-B</em></h1>
+      <p class="sub">点任意引脚查看该脚全部复用与附加功能；按功能筛选、按名称搜索；下方做引脚分配并实时查冲突；核对状态与备注会保存在本机浏览器里。</p>
+      <div class="meta">
+        <span class="pill">封装 <b>QFN20</b> · Pinout4</span>
+        <span class="pill">工作电压 <b>1.8–5.5 V</b></span>
+        <span class="pill">温度 <b>-40–105 ℃</b></span>
+        <span class="pill">用户代码区 <b>20 KB</b>（命名码 5）</span>
+        <span class="pill">I/O <b>19</b>（PA0–PA15、PF2–PF4）</span>
+        <span class="pill">Touch <b>19</b> 通道</span>
+        <span class="pill warn">VSS = 底部 EPAD，无周边地脚</span>
+      </div>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="row">
+        <span class="k">核对进度（含 EPAD 共 21 项）</span>
+        <span class="v" id="pgText">0<small>/21</small></span>
+      </div>
+      <div class="bar"><i id="pgBar"></i></div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>已确认 <b id="pgOk">0</b></span>
+        <span><i style="background:var(--warn)"></i>存疑 <b id="pgQ">0</b></span>
+        <span><i style="background:#aab6c2"></i>未核对 <b id="pgTodo">21</b></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="hPkg">
+      <div class="card-head">
+        <h2 id="hPkg">封装引脚图</h2>
+        <span class="hint">QFN20 顶视图 · 逆时针编号 · 点选或按 Tab 聚焦</span>
+      </div>
+      <div class="pkg-wrap">
+        <svg id="pkg" viewBox="0 0 720 640" role="group" aria-label="PY32T020F45U7-B QFN20 引脚分布图"></svg>
+      </div>
+      <p class="searchhint" id="filterhint" aria-live="polite"></p>
+
+      <div class="subhead">
+        <h3>按功能类别筛选</h3>
+        <button class="linkbtn" type="button" id="clearFilters">清除筛选</button>
+      </div>
+      <div class="filters" id="filters"></div>
+
+      <div class="subhead"><h3>特殊引脚色标（行业惯例，非厂商规定）</h3></div>
+      <div class="filters" id="specFilters"></div>
+
+      <div class="searchrow">
+        <div class="field">
+          <label for="search">功能搜索</label>
+          <input type="search" id="search" placeholder="UART1_TX / TK_IN / I2C_SCL / PIN7" autocomplete="off">
+        </div>
+        <button class="tbtn" type="button" id="clearSearch">清除</button>
+      </div>
+      <div class="searchhint" id="searchhint"></div>
+      <p class="hintline">实线框 = 当前选中脚；绿色框 = 已分配脚；红色框 = 分配冲突；虚线流动连线 = 推荐配对布线走向。</p>
+    </section>
+
+    <section class="card" aria-labelledby="hDetail">
+      <div class="card-head">
+        <h2 id="hDetail">引脚详情</h2>
+        <span class="hint">复用功能 + 附加功能 + 核对记录</span>
+      </div>
+      <div id="detail"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="hAlloc">
+    <div class="card-head">
+      <h2 id="hAlloc">引脚分配核对</h2>
+      <span class="hint">按 1×UART + 3×Touch + 1×I²C + 2×PWM + 1×GPIO 逐项选脚，实时查冲突</span>
+    </div>
+    <div class="alloc-head">
+      <p class="hintline" style="margin:0;max-width:70ch">下拉框只列出该功能在本封装上真实可用的脚。默认方案按「同组相邻、避开调试口」编排。</p>
+      <div class="opt">
+        <div class="field">
+          <label for="optbyte">调试口选项 option1[1:0]</label>
+          <select id="optbyte">
+            <option value="00" selected>00 · PF3=SWCLK / PF4=SWDIO（出厂默认）</option>
+            <option value="01">01 · PF4=SWDIO / PA14=SWCLK</option>
+            <option value="10">10 · PA13=SWDIO / PA14=SWCLK</option>
+            <option value="11">11 · PA13=SWDIO</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="alloc-grid" id="alloc"></div>
+    <div id="allocmsg"></div>
+    <div class="summary">
+      <span>已占用 <b id="usedCount">0</b> 脚</span>
+      <span>剩余可用 I/O <b id="freeCount">19</b></span>
+      <span>提示 <b id="warnCount">0</b> 条</span>
+    </div>
+    <div class="actions">
+      <button class="tbtn primary" type="button" id="btnResetAlloc">恢复推荐方案</button>
+      <button class="tbtn" type="button" id="btnClearAlloc">全部清除</button>
+      <button class="tbtn" type="button" id="btnCsvAlloc">导出分配 CSV</button>
+      <button class="tbtn" type="button" id="btnCsvPins">导出引脚表 CSV</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hTable">
+    <div class="card-head">
+      <h2 id="hTable">全引脚功能表</h2>
+      <span class="hint">20 脚 · 点表头排序 · 点行定位到封装图</span>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th><button type="button" data-k="pin">脚号 <span aria-hidden="true">↕</span></button></th>
+            <th><button type="button" data-k="name">端口 <span aria-hidden="true">↕</span></button></th>
+            <th>端口结构</th>
+            <th>复用功能（表 3-2）</th>
+            <th>附加功能（表 3-2）</th>
+            <th><button type="button" data-k="st">核对 <span aria-hidden="true">↕</span></button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hCheck">
+    <div class="card-head">
+      <h2 id="hCheck">投板前待复核项</h2>
+      <span class="hint">按 V2.2 手册核对时发现的差异与注意点</span>
+    </div>
+    <div class="checks" id="checks"></div>
+    <div class="src">
+      数据来源：<code>PY32T020-B 系列数据手册 V2.2</code>（2025-08-27）——图 3-10 QFN20 Pinout4、表 3-2 引脚定义、第 2 章电气特性、第 7 章订购信息命名规则。
+      本页的引脚位置、复用功能、附加功能与选项字节映射均按手册逐项录入；页面只做呈现与核对记录，不替代手册原文。
+    </div>
+  </section>
+</main>
+
+<footer>
+  说明：QFN20 的 VSS 为底部裸露焊盘（EPAD），没有周边地脚，必须可靠接地并兼顾散热；本封装未引出 PF5（TK_CMOD）。行业色标仅便于识图，不代表厂商规范。
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 数据（V2.2 手册） ---------------- */
+  var CATS = [
+    {k:"UART",  label:"UART",      color:"#0369a1"},
+    {k:"I2C",   label:"I²C",       color:"#7c3aed"},
+    {k:"SPI",   label:"SPI",       color:"#0f766e"},
+    {k:"PWM",   label:"TIM / PWM", color:"#b45309"},
+    {k:"ADC",   label:"ADC",       color:"#4d7c0f"},
+    {k:"CMP",   label:"比较器",     color:"#be123c"},
+    {k:"TOUCH", label:"Touch",     color:"#a21caf"},
+    {k:"SWD",   label:"SWD",       color:"#1d4ed8"},
+    {k:"NRST",  label:"NRST",      color:"#a16207"},
+    {k:"CLK",   label:"时钟/其他",  color:"#475569"},
+    {k:"PWR",   label:"电源/地",    color:"#b91c1c"}
+  ];
+  var CMAP = {};
+  CATS.forEach(function(c){ CMAP[c.k] = c; });
+
+  var SPECIAL = [
+    {k:"VCC",   label:"VCC 电源",   color:"#c2410c", pins:[16]},
+    {k:"GND",   label:"GND / EPAD", color:"#15803d", pins:[]},
+    {k:"NRST",  label:"NRST 复位",  color:"#a16207", pins:[17]},
+    {k:"SWCLK", label:"SWCLK 时钟", color:"#ea580c", pins:[18,12]},
+    {k:"SWDIO", label:"SWDIO 数据", color:"#2563eb", pins:[19,14]}
+  ];
+
+  var PINS = [
+    {pin:1,  name:"PA1",  type:"I/O", port:"COM_C",       af:["SPI_SCK","UART2_RX","TIM1_CH2N","TIM1_CH4","EVENTOUT"], extra:["CMP1_INP","ADC_IN1","TK_IN18"]},
+    {pin:2,  name:"PA2",  type:"I/O", port:"COM_P",       af:["SPI_MOSI","UART3_TX","TIM14_CH1"], extra:["CMP2_INM","ADC_IN2","TK_IN17"]},
+    {pin:3,  name:"PA3",  type:"I/O", port:"COM",         af:["SPI_MISO","UART3_RX","TIM1_CH1","EVENTOUT"], extra:["CMP2_INP","ADC_IN3","TK_IN16"]},
+    {pin:4,  name:"PA4",  type:"I/O", port:"COM",         af:["SPI_NSS","UART2_TX","TIM1_CH3","RTC_OUT"], extra:["CMP2_INP","ADC_IN4","TK_IN15"]},
+    {pin:5,  name:"PA5",  type:"I/O", port:"COM_C",       af:["SPI_SCK","UART2_RX","TIM1_CH2","MCO"], extra:["CMP2_INP","ADC_IN5","TK_IN14"]},
+    {pin:6,  name:"PA6",  type:"I/O", port:"COM_C",       af:["SPI_MISO","UART1_TX","TIM1_BKIN","TIM1_CH1","CMP1_OUT"], extra:["ADC_IN6","TK_IN13"]},
+    {pin:7,  name:"PA7",  type:"I/O", port:"COM_C / COM_P", af:["SPI_MOSI","UART1_RX","TIM1_CH1N","RTC_OUT","CMP2_OUT","EVENTOUT"], extra:["ADC_IN7","TK_IN12"]},
+    {pin:8,  name:"PA8",  type:"I/O", port:"COM_C / COM_F", af:["SPI_MOSI","UART3_TX","I2C_SDA","TIM1_CH1","MCO"], extra:["TK_IN8"]},
+    {pin:9,  name:"PA9",  type:"I/O", port:"COM",         af:["UART2_TX","TIM1_ETR","TIM1_BKIN","TIM14_CH1","EVENTOUT"], extra:["TK_IN7"]},
+    {pin:10, name:"PA10", type:"I/O", port:"COM",         af:["UART2_RX","TIM1_CH3","TIM14_CH1"], extra:["TK_IN6"]},
+    {pin:11, name:"PA12", type:"I/O", port:"COM_L",       af:["SPI_MOSI","UART1_RX","TIM1_ETR","TIM14_CH1","EVENTOUT"], extra:["TK_IN4"]},
+    {pin:12, name:"PA14", type:"I/O", port:"COM_L",       af:["UART3_TX","TIM1_CH2N","EVENTOUT"], extra:["SWCLK","TK_IN2"]},
+    {pin:13, name:"PA15", type:"I/O", port:"COM_L",       af:["SPI_NSS","UART3_RX","TIM1_CH1N","TIM1_CH4"], extra:["TK_IN1"]},
+    {pin:14, name:"PA13", type:"I/O", port:"COM_L",       af:["UART2_TX","TIM1_CH3N","MCO"], extra:["SWDIO","TK_IN3"]},
+    {pin:15, name:"PA11", type:"I/O", port:"COM_F / COM_L", af:["SPI_SCK","UART1_TX","I2C_SCL","TIM1_CH4"], extra:["TK_IN5"]},
+    {pin:16, name:"VCC",  type:"S 电源", port:"—", af:[], extra:["Power Supply 1.8–5.5 V","去耦 100 nF + 1 µF"]},
+    {pin:17, name:"PF2",  type:"I/O", port:"NRST / COM_F", af:["I2C_SCL","TIM14_CH1","MCO"], extra:["NRST","TK_IN22"]},
+    {pin:18, name:"PF3",  type:"I/O", port:"COM_F",       af:["UART1_TX","I2C_SDA","I2C_SCL","TIM1_ETR","TIM14_CH1"], extra:["SWCLK","TK_IN21"]},
+    {pin:19, name:"PF4",  type:"I/O", port:"COM_F",       af:["UART1_RX","I2C_SCL","I2C_SDA","TIM1_ETR","TIM14_CH1"], extra:["SWDIO","TK_IN20"]},
+    {pin:20, name:"PA0",  type:"I/O", port:"COM_C",       af:["SPI_NSS","UART2_TX","TIM1_CH1N","TIM1_CH3","CMP1_OUT"], extra:["CMP1_INM","ADC_IN0","TK_IN19"]}
+  ];
+
+  var EPAD = {
+    pin:0, name:"VSS", type:"G 地", port:"EPAD（底部裸露焊盘）",
+    af:[], extra:["必须接地","散热焊盘"]
+  };
+
+  var NOTES = {
+    1:["复用表同时列出 TIM1_CH2N 与 TIM1_CH4：同一时刻只能映射其中一个。"],
+    4:["RTC_OUT 与 SPI_NSS/UART2_TX/TIM1_CH3 复用，作 RTC 输出时不可再用 SPI1 片选。"],
+    6:["TIM1_BKIN 与 TIM1_CH1 同脚，二者只能择一。"],
+    7:["端口结构为 COM_C / COM_P：作 TIM1_CH1N 互补输出时注意驱动极性与死区设置。"],
+    8:["PA8 无 ADC 通道，仅 TK_IN8 等附加功能；模拟采样请选 PA0–PA7。"],
+    12:["option1[1:0] = 01 或 10 时 PA14 为 SWCLK，00 / 11 时为普通 GPIO。"],
+    13:["PA15 只有 4 个复用功能，无 UART/I²C 映射。"],
+    14:["option1[1:0] = 10 或 11 时 PA13 为 SWDIO，00 / 01 时为普通 GPIO。"],
+    16:["VCC 工作范围 1.8–5.5 V；5 V 供电时 GPIO 高电平接近 VCC，接 3.3 V 器件需确认电平。"],
+    17:["PF2 出厂为 NRST。用 option byte 改为 GPIO 后将失去外部复位引脚。"],
+    18:["PF3 出厂默认为 SWCLK（option1 = 00）；改用其它调试口后此脚可作 GPIO。"],
+    19:["PF4 出厂默认为 SWDIO（option1 = 00 / 01）；10 / 11 时为 GPIO。"],
+    0:["VSS 只在底部裸露焊盘引出，必须多过孔接地并做散热处理，否则触摸与 ADC 基准易受干扰。"]
+  };
+
+  var OPTION_MAP = {
+    "00":{PF3:"SWCLK", PF4:"SWDIO", PA13:"GPIO",  PA14:"GPIO"},
+    "01":{PF3:"GPIO",  PF4:"SWDIO", PA13:"GPIO",  PA14:"SWCLK"},
+    "10":{PF3:"GPIO",  PF4:"GPIO",  PA13:"SWDIO", PA14:"SWCLK"},
+    "11":{PF3:"GPIO",  PF4:"GPIO",  PA13:"SWDIO", PA14:"GPIO"}
+  };
+
+  var REQS = [
+    {id:"uarttx", label:"串口 TX",   sub:"UART ×1",  test:/^UART\d+_TX$/, def:6,  group:"uart",  gcolor:"#0369a1"},
+    {id:"uartrx", label:"串口 RX",   sub:"",         test:/^UART\d+_RX$/, def:7,  group:"uart",  gcolor:"#0369a1"},
+    {id:"t1",     label:"触摸 1",    sub:"Touch ×3", test:/^TK_IN/,       def:1,  group:"touch", gcolor:"#a21caf"},
+    {id:"t2",     label:"触摸 2",    sub:"",         test:/^TK_IN/,       def:2,  group:"touch", gcolor:"#a21caf"},
+    {id:"t3",     label:"触摸 3",    sub:"",         test:/^TK_IN/,       def:3,  group:"touch", gcolor:"#a21caf"},
+    {id:"scl",    label:"I²C SCL",   sub:"I²C ×1",   test:/^I2C_SCL$/,    def:15, group:"i2c",   gcolor:"#7c3aed"},
+    {id:"sda",    label:"I²C SDA",   sub:"",         test:/^I2C_SDA$/,    def:8,  group:"i2c",   gcolor:"#7c3aed"},
+    {id:"pwm1",   label:"PWM 1",     sub:"PWM ×2",   test:/^TIM\d+_CH\d[N]?$/, def:4, group:"pwm", gcolor:"#b45309"},
+    {id:"pwm2",   label:"PWM 2",     sub:"",         test:/^TIM\d+_CH\d[N]?$/, def:5, group:"pwm", gcolor:"#b45309"},
+    {id:"gpio",   label:"GPIO",      sub:"GPIO ×1",  test:null,           def:9,  group:"gpio",  gcolor:"#475569"}
+  ];
+
+  var CHECKS = [
+    {t:"Flash 容量按命名规则更正", d:"旧交接写 16 KB；第 7 章订购信息为 5 = 20 KB 用户代码区（6 = 32 KB，4 = 16 KB），F45U7-B 对应 20 KB。"},
+    {t:"TK_IN 编号不连续", d:"本封装为 TK_IN1–8、12–22，缺 TK_IN9/10/11，另有 TK_IN0 在 PB3（未引出）。建库时按脚号逐条录入，不能顺排。"},
+    {t:"PA1 双定时器通道", d:"表 3-2 中 PA1 同时列出 TIM1_CH2N 与 TIM1_CH4，已按原样保留，实际使用时只能选其一。"},
+    {t:"PF2 的 I²C 复用", d:"PF2 端口为 NRST / COM_F，复用列含 I2C_SCL；启用 I²C 前须先用 option byte 关闭 NRST 功能。"},
+    {t:"无 PF5 / 无周边地脚", d:"QFN20 未引出 PF5(TK_CMOD)，VSS 仅底部焊盘；触摸电容方案须按手册触摸章节确认，不能照搬 28 脚封装。"},
+    {t:"调试口随 option 变化", d:"SWCLK/SWDIO 在 PF3/PF4/PA13/PA14 之间由 option1[1:0] 切换，分配面板已随选项联动告警。"}
+  ];
+
+  var STORE_KEY = "py32_qfn20_v22_check_v1";
+
+  /* ---------------- 状态 ---------------- */
+  var byPin = {};
+  PINS.forEach(function(p){ byPin[p.pin] = p; });
+  var ALL = PINS.concat([EPAD]);
+
+  var sel = 1;
+  var filters = {};      /* 功能类别 -> true */
+  var specFilter = null; /* 特殊色标 key 或 null */
+  var query = "";
+  var check = loadCheck();
+  var alloc = {};
+  var optByte = "00";
+  var sortKey = "pin";
+  var sortAsc = true;
+
+  function loadCheck(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return {};
+      var o = JSON.parse(raw);
+      return (o && typeof o === "object") ? o : {};
+    }catch(e){ return {}; }
+  }
+  function saveCheck(){
+    try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(check)); }catch(e){}
+  }
+  function stOf(pin){
+    var c = check[pin];
+    return (c && c.st) ? c.st : "todo";
+  }
+  function noteOf(pin){
+    var c = check[pin];
+    return (c && c.note) ? c.note : "";
+  }
+
+  /* ---------------- 工具 ---------------- */
+  function catOf(name){
+    if(/^ADC_/.test(name)) return "ADC";
+    if(/^CMP\d/.test(name)) return "CMP";
+    if(/^TK_IN/.test(name)) return "TOUCH";
+    if(/^I2C_/.test(name)) return "I2C";
+    if(/^SPI_/.test(name)) return "SPI";
+    if(/^UART\d/.test(name)) return "UART";
+    if(/^TIM\d/.test(name)) return "PWM";
+    if(/^(SWCLK|SWDIO)$/.test(name)) return "SWD";
+    if(/^NRST$/.test(name)) return "NRST";
+    if(/^(MCO|EVENTOUT|RTC_OUT|OSCIN|OSCOUT)$/.test(name)) return "CLK";
+    if(/^Power|^VCC/.test(name)) return "PWR";
+    return "CLK";
+  }
+  function allFuncs(p){ return p.af.concat(p.extra); }
+  function catsOf(p){
+    var s = {};
+    allFuncs(p).forEach(function(n){ s[catOf(n)] = true; });
+    if(p.type === "S 电源" || p.type === "G 地") s.PWR = true;
+    return s;
+  }
+  function isIO(p){ return p.type === "I/O"; }
+  function specialOf(pin){
+    for(var i=0;i<SPECIAL.length;i++){
+      if(SPECIAL[i].pins.indexOf(pin) !== -1) return SPECIAL[i];
+    }
+    if(pin === 0) return SPECIAL[1];
+    return null;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(m){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m];
+    });
+  }
+  function pad2(n){ return n < 10 ? "0"+n : String(n); }
+  function nowStamp(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()) + " " +
+           pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    window.clearTimeout(t._tm);
+    t._tm = window.setTimeout(function(){ t.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------------- 封装图 ---------------- */
+  var BODY = {x:210, y:190, w:300, h:300};
+  var PITCH = 60;
+  var PAD_LEN = 38, PAD_TH = 30;
+
+  function padGeom(pin){
+    var i, c;
+    if(pin <= 5){
+      i = pin - 1;
+      c = BODY.y + 30 + i * PITCH;
+      return {side:"L", x:BODY.x - PAD_LEN, y:c - PAD_TH/2, w:PAD_LEN, h:PAD_TH, numX:BODY.x - PAD_LEN/2, numY:c + 4.5, labelX:BODY.x - PAD_LEN - 12, labelY:c + 5, anchor:"end", tipX:BODY.x - PAD_LEN + 6, tipY:c, cx:BODY.x - PAD_LEN/2};
+    }
+    if(pin <= 10){
+      i = pin - 6;
+      c = BODY.x + 30 + i * PITCH;
+      return {side:"B", x:c - PAD_TH/2, y:BODY.y + BODY.h, w:PAD_TH, h:PAD_LEN, numX:c, numY:BODY.y + BODY.h + PAD_LEN/2 + 4.5, labelX:c, labelY:BODY.y + BODY.h + PAD_LEN + 20, anchor:"middle", tipX:c, tipY:BODY.y + BODY.h + PAD_LEN - 6, cx:c};
+    }
+    if(pin <= 15){
+      i = pin - 11;
+      c = BODY.y + 270 - i * PITCH;
+      return {side:"R", x:BODY.x + BODY.w, y:c - PAD_TH/2, w:PAD_LEN, h:PAD_TH, numX:BODY.x + BODY.w + PAD_LEN/2, numY:c + 4.5, labelX:BODY.x + BODY.w + PAD_LEN + 12, labelY:c + 5, anchor:"start", tipX:BODY.x + BODY.w + PAD_LEN - 6, tipY:c, cx:BODY.x + BODY.w + PAD_LEN/2};
+    }
+    i = pin - 16;
+    c = BODY.x + 270 - i * PITCH;
+    return {side:"T", x:c - PAD_TH/2, y:BODY.y - PAD_LEN, w:PAD_TH, h:PAD_LEN, numX:c, numY:BODY.y - PAD_LEN/2 + 4.5, labelX:c, labelY:BODY.y - PAD_LEN - 10, anchor:"middle", tipX:c, tipY:BODY.y - PAD_LEN + 6, cx:c};
+  }
+
+  function renderPkg(){
+    var svg = document.getElementById("pkg");
+    var s = "";
+    s += '<rect class="chipline" x="' + BODY.x + '" y="' + BODY.y + '" width="' + BODY.w + '" height="' + BODY.h + '" rx="14"/>';
+    s += '<circle class="pin1" cx="' + (BODY.x + 14) + '" cy="' + (BODY.y + 14) + '" r="4.5"/>';
+    s += '<text class="chiptxt" x="' + (BODY.x + BODY.w/2) + '" y="' + (BODY.y + 46) + '">PY32T020</text>';
+    s += '<text class="chipsub" x="' + (BODY.x + BODY.w/2) + '" y="' + (BODY.y + 66) + '">QFN20 · F4xU7-B</text>';
+    s += '<text class="viewtag" x="' + (BODY.x + BODY.w/2) + '" y="' + (BODY.y + BODY.h - 14) + '">TOP VIEW</text>';
+
+    s += '<g class="epad" data-pin="0" tabindex="0" role="button" aria-label="VSS 底部裸露焊盘 EPAD">';
+    s += '<rect x="300" y="280" width="120" height="120" rx="4"/>';
+    s += '<text class="et" x="360" y="332">VSS</text>';
+    s += '<text class="es" x="360" y="352">EPAD · 接地/散热</text>';
+    s += '</g>';
+
+    s += '<g id="routes" aria-hidden="true"></g>';
+
+    PINS.forEach(function(p){
+      var g = padGeom(p.pin);
+      s += '<g class="pad" data-pin="' + p.pin + '" tabindex="0" role="button" aria-label="Pin ' + p.pin + " " + p.name + '">';
+      s += '<rect x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" rx="4"/>';
+      s += '<text class="num" x="' + g.numX + '" y="' + g.numY + '" text-anchor="middle">' + p.pin + '</text>';
+      var label = p.name;
+      s += '<text class="lbl" x="' + g.labelX + '" y="' + g.labelY + '" text-anchor="' + g.anchor + '">' + label + '</text>';
+      s += '</g>';
+    });
+    svg.innerHTML = s;
+
+    svg.addEventListener("click", function(ev){
+      var t = ev.target.closest(".pad, .epad");
+      if(!t) return;
+      selectPin(parseInt(t.getAttribute("data-pin"), 10));
+    });
+    svg.addEventListener("keydown", function(ev){
+      var t = ev.target.closest(".pad, .epad");
+      if(!t) return;
+      var n = parseInt(t.getAttribute("data-pin"), 10);
+      if(ev.key === "Enter" || ev.key === " "){
+        ev.preventDefault();
+        selectPin(n);
+      }else if(ev.key === "ArrowRight" || ev.key === "ArrowDown"){
+        ev.preventDefault();
+        moveSel(n, 1);
+      }else if(ev.key === "ArrowLeft" || ev.key === "ArrowUp"){
+        ev.preventDefault();
+        moveSel(n, -1);
+      }
+    });
+  }
+
+  function moveSel(from, dir){
+    var order = ALL.map(function(p){ return p.pin; });
+    var i = order.indexOf(from);
+    if(i < 0) return;
+    var n = order[(i + dir + order.length) % order.length];
+    selectPin(n);
+    var el = document.querySelector('.pad[data-pin="' + n + '"], .epad[data-pin="0"]');
+    if(el) el.focus();
+  }
+
+  function selectPin(n){
+    if(!isFinite(n)) return;
+    if(n !== 0 && !byPin[n]) return;
+    sel = n;
+    try{ history.replaceState(null, "", "#pin=" + n); }catch(e){}
+    renderDetail();
+    applyPadStates();
+    renderTable();
+    var el = document.querySelector('.pad[data-pin="' + n + '"], .epad[data-pin="0"]');
+    if(el && document.activeElement !== el && document.activeElement && document.activeElement.closest && document.activeElement.closest("#pkg")){
+      el.focus();
+    }
+  }
+
+  function padEl(n){
+    return n === 0
+      ? document.querySelector('.epad[data-pin="0"]')
+      : document.querySelector('.pad[data-pin="' + n + '"]');
+  }
+
+  function cfgPins(){
+    var out = {};
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(n) out[n] = true;
+    });
+    return out;
+  }
+  function conflictSet(){
+    var c = {};
+    var seen = {};
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n) return;
+      if(seen[n]) c[n] = true;
+      seen[n] = true;
+    });
+    var touch = {};
+    REQS.forEach(function(r){
+      if(r.group === "touch" && alloc[r.id]) touch[alloc[r.id]] = true;
+    });
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n || r.group === "touch") return;
+      if(touch[n]) c[n] = true;
+    });
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n) return;
+      var p = byPin[n];
+      if(!p) return;
+      var ok = (r.id === "gpio") ? (p.type === "I/O") : allFuncs(p).some(function(f){ return r.test.test(f); });
+      if(!ok) c[n] = true;
+    });
+    return c;
+  }
+
+  function searchHits(){
+    var q = query.trim().toLowerCase();
+    var hits = {};
+    if(!q) return hits;
+    ALL.forEach(function(p){
+      var names = allFuncs(p).join(" ").toLowerCase();
+      var label = (p.name + " " + p.port + " p" + p.pin + " pin" + p.pin + " " + p.pin).toLowerCase();
+      if(names.indexOf(q) !== -1 || label.indexOf(q) !== -1) hits[p.pin] = true;
+    });
+    return hits;
+  }
+
+  function catHits(){
+    var keys = Object.keys(filters).filter(function(k){ return filters[k]; });
+    if(!keys.length) return null;
+    var hits = {};
+    ALL.forEach(function(p){
+      var cats = catsOf(p);
+      for(var i=0;i<keys.length;i++){
+        if(cats[keys[i]]){ hits[p.pin] = true; break; }
+      }
+    });
+    return hits;
+  }
+
+  function applyPadStates(){
+    var cfg = cfgPins();
+    var conf = conflictSet();
+    var sHits = searchHits();
+    var cHits = catHits();
+    var sPins = null, sColor = "";
+
+    if(specFilter){
+      sPins = [];
+      SPECIAL.forEach(function(x){
+        if(x.k !== specFilter) return;
+        sColor = x.color;
+        if(x.k === "GND") sPins.push(0);
+        else sPins = sPins.concat(x.pins);
+      });
+    }
+
+    ALL.forEach(function(p){
+      var el = padEl(p.pin);
+      if(!el) return;
+      var cls = "pad";
+      if(p.pin === 0) cls = "epad";
+      el.setAttribute("class", cls);
+      el.style.removeProperty("--spec");
+      el.classList.toggle("is-sel", p.pin === sel);
+      el.classList.toggle("is-cfg", !!cfg[p.pin] && !conf[p.pin]);
+      el.classList.toggle("is-conflict", !!conf[p.pin]);
+
+      var dim = false;
+      if(Object.keys(sHits).length && !sHits[p.pin]) dim = true;
+      if(cHits && !cHits[p.pin]) dim = true;
+      if(sPins && sPins.indexOf(p.pin) === -1) dim = true;
+      el.classList.toggle("is-dim", dim);
+      el.classList.toggle("is-search", !!sHits[p.pin]);
+      if(sPins && sPins.indexOf(p.pin) !== -1){
+        el.style.setProperty("--spec", sColor);
+        el.classList.add("is-spec");
+      }
+    });
+
+    /* 标签附加核对标记（非颜色单一编码） */
+    PINS.forEach(function(p){
+      var el = document.querySelector('.pad[data-pin="' + p.pin + '"] .lbl');
+      if(!el) return;
+      var st = stOf(p.pin);
+      el.textContent = p.name + (st === "ok" ? " ✓" : st === "q" ? " ?" : "");
+    });
+    var ep = document.querySelector('.epad .et');
+    if(ep){
+      var s0 = stOf(0);
+      ep.textContent = "VSS" + (s0 === "ok" ? " ✓" : s0 === "q" ? " ?" : "");
+    }
+
+    var parts = [];
+    var fkeys = Object.keys(filters).filter(function(k){ return filters[k]; });
+    if(fkeys.length) parts.push("筛选：" + fkeys.map(function(k){ return CMAP[k].label; }).join(" + "));
+    if(specFilter){
+      var sName = "";
+      SPECIAL.forEach(function(x){ if(x.k === specFilter) sName = x.label; });
+      parts.push("色标：" + sName);
+    }
+    if(query.trim()) parts.push("搜索命中 " + Object.keys(sHits).length + " 脚");
+    if(sel !== null) parts.push("当前 Pin " + sel + (sel === 0 ? "（EPAD）" : " " + byPin[sel].name));
+    document.getElementById("filterhint").textContent = parts.length ? parts.join(" · ") : "当前未筛选，显示全部 20 个引脚与 EPAD。";
+  }
+
+  /* ---------------- 图例 ---------------- */
+  function countCat(k){
+    var n = 0;
+    ALL.forEach(function(p){ if(catsOf(p)[k]) n++; });
+    return n;
+  }
+
+  function renderFilters(){
+    var el = document.getElementById("filters");
+    el.innerHTML = CATS.map(function(c){
+      var on = !!filters[c.k];
+      return '<button type="button" class="chip" data-k="' + c.k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="dot" style="background:' + c.color + '"></span>' + c.label +
+        '<span class="cnt">' + countCat(c.k) + '</span></button>';
+    }).join("");
+    el.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-k");
+        filters[k] = !filters[k];
+        renderFilters();
+        applyPadStates();
+      });
+    });
+
+    var sp = document.getElementById("specFilters");
+    sp.innerHTML = SPECIAL.map(function(s){
+      var on = specFilter === s.k;
+      return '<button type="button" class="chip" data-s="' + s.k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="dot" style="background:' + s.color + '"></span>' + s.label + '</button>';
+    }).join("");
+    sp.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-s");
+        specFilter = (specFilter === k) ? null : k;
+        renderFilters();
+        var s = null;
+        SPECIAL.forEach(function(x){ if(x.k === specFilter) s = x; });
+        if(s && s.pins.length){ selectPin(s.pins[0]); }
+        else if(s && s.pins.length === 0){ selectPin(0); }
+        else { applyPadStates(); }
+      });
+    });
+  }
+
+  /* ---------------- 详情 ---------------- */
+  function renderDetail(){
+    var host = document.getElementById("detail");
+    var p = (sel === 0) ? EPAD : byPin[sel];
+    if(!p){
+      host.innerHTML = '<div class="detail-empty"><b>尚未选择引脚</b><span>点击左侧封装图上的任意引脚，或按 Tab 聚焦后用回车选择</span></div>';
+      return;
+    }
+
+    var st = stOf(p.pin);
+    var stLabel = st === "ok" ? "已确认" : st === "q" ? "存疑" : "未核对";
+    var sp = specialOf(p.pin);
+
+    var head = '<div class="detail-top">' +
+      '<span class="d-pin">' + (p.pin === 0 ? "EPAD" : "Pin " + p.pin) + '</span>' +
+      '<span class="d-name">' + esc(p.name) + '</span>' +
+      '<span class="d-port">' + esc(p.port) + '</span>' +
+      '<span class="d-type">' + esc(p.type) + '</span>';
+
+    if(sp){
+      var spLabel = sp.label;
+      if(p.pin === 12) spLabel = "SWCLK（option 01/10）";
+      else if(p.pin === 14) spLabel = "SWDIO（option 10/11）";
+      head += '<span class="spec" style="color:' + sp.color + ';border-color:' + sp.color + '55;background:' + sp.color + '12">' +
+        '<span class="dot" style="width:8px;height:8px;border-radius:2px;background:' + sp.color + '"></span>' + esc(spLabel) + '</span>';
+    }
+    head += '<span class="badge ' + (st === "ok" ? "ok" : st === "q" ? "q" : "todo") + '" style="margin-left:auto">' + stLabel + '</span>';
+    head += '</div>';
+
+    var body = "";
+
+    if(p.pin === 16){
+      body += '<div class="fgroup"><h4>电源</h4><div class="fchips">' +
+        '<span class="fchip" style="border-color:#f0c9b8;color:#9a3412"><span class="dot" style="background:#c2410c"></span>VCC 1.8–5.5 V<span class="cat">供电</span></span>' +
+        '</div></div>';
+      body += '<div class="notes"><div class="note info"><b>提示</b><span>建议就近放置 100 nF + 1 µF 去耦电容；5 V 供电时注意与 3.3 V 器件接口电平。</span></div></div>';
+    }
+
+    if(p.af.length){
+      body += '<div class="fgroup"><h4>复用功能 · ' + p.af.length + ' 项</h4><div class="fchips">';
+      p.af.forEach(function(n){
+        var c = CMAP[catOf(n)];
+        body += '<span class="fchip" style="border-color:' + c.color + '44;color:' + c.color + '"><span class="dot" style="background:' + c.color + '"></span>' + esc(n) + '</span>';
+      });
+      body += '</div></div>';
+    }
+
+    if(p.extra.length && p.pin !== 0 && p.pin !== 16){
+      body += '<div class="fgroup"><h4>附加功能 · ' + p.extra.length + ' 项</h4><div class="fchips">';
+      p.extra.forEach(function(n){
+        var c = CMAP[catOf(n)];
+        body += '<span class="fchip" style="border-color:' + c.color + '44;color:' + c.color + ';background:' + c.color + '0a"><span class="dot" style="background:' + c.color + '"></span>' + esc(n) + '</span>';
+      });
+      body += '</div></div>';
+    }
+
+    if(p.pin === 0){
+      body += '<div class="fgroup"><h4>焊盘属性</h4><div class="fchips">' +
+        '<span class="fchip" style="border-color:#a9d3ba;color:#1c7048"><span class="dot" style="background:#15803d"></span>VSS 必须接地</span>' +
+        '<span class="fchip" style="border-color:#a9d3ba;color:#1c7048"><span class="dot" style="background:#15803d"></span>散热焊盘</span>' +
+        '</div></div>';
+    }
+
+    var notes = NOTES[p.pin] || [];
+    if(p.pin !== 0 && /TK_IN/.test(p.extra.join(" "))){
+      notes = notes.concat(["做触摸时该脚不能再作 UART / PWM / I²C / GPIO 数字功能。"]);
+    }
+    if(notes.length){
+      body += '<div class="notes">';
+      notes.forEach(function(t){
+        body += '<div class="note"><b>注意</b><span>' + esc(t) + '</span></div>';
+      });
+      body += '</div>';
+    }
+
+    var pinKey = p.pin;
+    body += '<div class="review">' +
+      '<div class="rhead"><h4>核对记录</h4>' +
+      '<div class="seg" role="group" aria-label="核对状态">' +
+        '<button type="button" data-st="todo" aria-pressed="' + (st === "todo") + '">未核对</button>' +
+        '<button type="button" data-st="ok" aria-pressed="' + (st === "ok") + '">已确认</button>' +
+        '<button type="button" data-st="q" aria-pressed="' + (st === "q") + '">存疑</button>' +
+      '</div></div>' +
+      '<div class="field"><label for="noteBox">备注（保存在本机浏览器）</label>' +
+      '<textarea id="noteBox" rows="2" placeholder="例如：已对照表 3-2 第 7 列，I²C 用于板载 EEPROM">' + esc(noteOf(pinKey)) + '</textarea></div>' +
+      '<div class="navrow">' +
+        '<button class="tbtn" type="button" id="prevPin">← 上一脚</button>' +
+        '<button class="tbtn" type="button" id="nextPin">下一脚 →</button>' +
+        '<button class="tbtn" type="button" id="markOk">标记已确认并跳到下一脚</button>' +
+      '</div>' +
+    '</div>';
+
+    host.innerHTML = head + body;
+
+    host.querySelectorAll(".seg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-st");
+        setStatus(pinKey, v);
+      });
+    });
+    var nb = host.querySelector("#noteBox");
+    nb.addEventListener("input", function(){
+      setNote(pinKey, nb.value);
+    });
+    host.querySelector("#prevPin").addEventListener("click", function(){ moveSel(pinKey, -1); });
+    host.querySelector("#nextPin").addEventListener("click", function(){ moveSel(pinKey, 1); });
+    host.querySelector("#markOk").addEventListener("click", function(){
+      setStatus(pinKey, "ok");
+      moveSel(pinKey, 1);
+    });
+  }
+
+  function setStatus(pin, st){
+    if(!check[pin]) check[pin] = {};
+    check[pin].st = st;
+    saveCheck();
+    renderDetail();
+    applyPadStates();
+    renderProgress();
+    renderTable();
+  }
+  function setNote(pin, text){
+    if(!check[pin]) check[pin] = {};
+    check[pin].note = text;
+    saveCheck();
+  }
+
+  /* ---------------- 进度 ---------------- */
+  function renderProgress(){
+    var ok = 0, q = 0;
+    ALL.forEach(function(p){
+      var s = stOf(p.pin);
+      if(s === "ok") ok++;
+      else if(s === "q") q++;
+    });
+    var total = ALL.length;
+    var todo = total - ok - q;
+    document.getElementById("pgText").innerHTML = ok + '<small>/' + total + '</small>';
+    document.getElementById("pgBar").style.width = (ok / total * 100).toFixed(1) + "%";
+    document.getElementById("pgOk").textContent = ok;
+    document.getElementById("pgQ").textContent = q;
+    document.getElementById("pgTodo").textContent = todo;
+  }
+
+  /* ---------------- 分配 ---------------- */
+  function eligibleFor(r){
+    return PINS.filter(function(p){
+      if(!isIO(p)) return false;
+      if(!r.test) return true;
+      return r.test.test(p.name) || allFuncs(p).some(function(n){ return r.test.test(n); });
+    });
+  }
+
+  function buildAlloc(){
+    var host = document.getElementById("alloc");
+    host.innerHTML = REQS.map(function(r){
+      var list = eligibleFor(r);
+      var opts = '<option value="">— 未配置 —</option>' + list.map(function(p){
+        var mark = "";
+        var dbg = debugRoleOf(p.name);
+        if(dbg) mark = " · " + dbg;
+        else if(p.pin === 17) mark = " · NRST";
+        return '<option value="' + p.pin + '">Pin' + p.pin + " " + p.name + mark + '</option>';
+      }).join("");
+      return '<div class="alloc-row"><label class="lb" for="sel_' + r.id + '">' + r.label +
+        (r.sub ? '<small>' + r.sub + '</small>' : '') + '</label>' +
+        '<select id="sel_' + r.id + '">' + opts + '</select></div>';
+    }).join("");
+
+    REQS.forEach(function(r){
+      var el = document.getElementById("sel_" + r.id);
+      el.value = alloc[r.id] ? String(alloc[r.id]) : "";
+      el.addEventListener("change", function(){
+        alloc[r.id] = el.value ? parseInt(el.value, 10) : 0;
+        checkAlloc();
+      });
+    });
+  }
+
+  function debugRoleOf(name){
+    var m = OPTION_MAP[optByte];
+    if(!m) return "";
+    var v = m[name];
+    if(v === "SWCLK" || v === "SWDIO") return v;
+    return "";
+  }
+
+  function checkAlloc(){
+    var used = {};
+    REQS.forEach(function(r){ if(alloc[r.id]) used[alloc[r.id]] = (used[alloc[r.id]] || 0) + 1; });
+
+    var param = [];
+    Object.keys(used).forEach(function(n){
+      if(used[n] > 1) param.push("Pin" + n + "（" + byPin[n].name + "）被分配给 " + used[n] + " 个功能");
+    });
+
+    var touch = {};
+    REQS.forEach(function(r){ if(r.group === "touch" && alloc[r.id]) touch[alloc[r.id]] = true; });
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n || r.group === "touch") return;
+      if(touch[n]) param.push("Pin" + n + "（" + byPin[n].name + "）同时作触摸与数字功能，TK 与 GPIO 复用不能同时开启");
+    });
+
+    var invalid = [];
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n) return;
+      var p = byPin[n];
+      if(!p) return;
+      var ok = (r.id === "gpio") ? (p.type === "I/O") : allFuncs(p).some(function(f){ return r.test.test(f); });
+      if(!ok) invalid.push("Pin" + n + "（" + p.name + "）不具备「" + r.label + "」功能，请换脚");
+    });
+    param = invalid.concat(param);
+
+    var warns = [];
+    Object.keys(used).forEach(function(nStr){
+      var n = parseInt(nStr, 10);
+      var p = byPin[n];
+      if(!p) return;
+      var dbg = debugRoleOf(p.name);
+      if(dbg) warns.push("Pin" + n + "（" + p.name + "）在 option1=" + optByte + " 下是 " + dbg + "，下载调试会受影响");
+      if(p.pin === 17) warns.push("Pin17（PF2）占用后失去 NRST 外部复位，需用 option byte 改为 GPIO");
+    });
+
+    var box = document.getElementById("allocmsg");
+    var usedCount = Object.keys(used).length;
+    var freeIO = 19 - usedCount;
+    var head, cls;
+
+    if(!Object.keys(used).length){
+      cls = "warn";
+      head = "尚未配置任何引脚，可点「恢复推荐方案」一键填入默认分配。";
+    }else if(param.length){
+      cls = "bad";
+      head = "发现 " + param.length + " 处问题，请先调整：";
+    }else if(warns.length){
+      cls = "warn";
+      head = "无引脚冲突，但有 " + warns.length + " 条提醒：";
+    }else{
+      var done = REQS.filter(function(r){ return !!alloc[r.id]; }).length;
+      cls = "ok";
+      head = "分配无冲突：已配置 " + done + " / " + REQS.length + " 项功能，占用 " + usedCount + " 个引脚。";
+    }
+
+    var html = '<div class="verdict ' + cls + '"><b>' + head + '</b>';
+    if(param.length || warns.length){
+      html += "<ul>" + param.concat(warns).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    }
+    html += "</div>";
+    box.innerHTML = html;
+
+    document.getElementById("usedCount").textContent = usedCount;
+    document.getElementById("freeCount").textContent = freeIO < 0 ? 0 : freeIO;
+    document.getElementById("warnCount").textContent = warns.length + param.length;
+
+    applyPadStates();
+    renderRoutes();
+    renderTable();
+  }
+
+  /* ---------------- 推荐配对连线 ---------------- */
+  function padAnchor(pin){
+    var g = padGeom(pin);
+    return {x:g.tipX, y:g.tipY};
+  }
+
+  function renderRoutes(){
+    var g = document.getElementById("routes");
+    if(!g) return;
+    var groups = {};
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      if(!n) return;
+      if(!groups[r.group]) groups[r.group] = {c:r.gcolor, pins:[]};
+      groups[r.group].pins.push(n);
+    });
+    var s = "";
+    Object.keys(groups).forEach(function(k){
+      var grp = groups[k];
+      var pins = grp.pins.filter(function(v, i, a){ return a.indexOf(v) === i; });
+      for(var i=0;i<pins.length-1;i++){
+        var a = padAnchor(pins[i]);
+        var b = padAnchor(pins[i+1]);
+        var mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+        var cx = 360, cy = 340;
+        var dx = mx - cx, dy = my - cy;
+        var d = Math.sqrt(dx*dx + dy*dy) || 1;
+        var bulge = 30 + d * 0.22;
+        var px = (mx + dx/d*bulge).toFixed(1);
+        var py = (my + dy/d*bulge).toFixed(1);
+        s += '<path class="route" style="stroke:' + grp.c + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+             ' Q' + px + ' ' + py + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"/>';
+      }
+    });
+    g.innerHTML = s;
+  }
+
+  /* ---------------- 表格 ---------------- */
+  function renderTable(){
+    var tbody = document.querySelector("#tbl tbody");
+    var rows = PINS.slice().sort(function(a, b){
+      var va, vb;
+      if(sortKey === "st"){ va = stOf(a.pin); vb = stOf(b.pin); }
+      else if(sortKey === "name"){ va = a.name; vb = b.name; }
+      else { va = a.pin; vb = b.pin; }
+      if(va < vb) return sortAsc ? -1 : 1;
+      if(va > vb) return sortAsc ? 1 : -1;
+      return 0;
+    });
+
+    var conf = conflictSet();
+
+    tbody.innerHTML = rows.map(function(p){
+      var st = stOf(p.pin);
+      var badge = st === "ok" ? '<span class="badge ok">已确认</span>' :
+                  st === "q" ? '<span class="badge q">存疑</span>' :
+                  '<span class="badge todo">未核对</span>';
+      var afs = p.af.map(function(n){ return '<span class="mini">' + esc(n) + '</span>'; }).join("");
+      var extras = p.extra.map(function(n){ return '<span class="mini extra">' + esc(n) + '</span>'; }).join("");
+      var cls = [];
+      if(p.pin === sel) cls.push("is-sel");
+      if(conf[p.pin]) cls.push("is-conflict");
+      return '<tr tabindex="0" data-pin="' + p.pin + '" class="' + cls.join(" ") + '">' +
+        '<td class="pin">' + p.pin + '</td>' +
+        '<td class="port">' + esc(p.name) + '<small>' + esc(p.port) + '</small></td>' +
+        '<td>' + esc(p.type) + '</td>' +
+        '<td class="fn">' + (afs || '<span style="color:var(--muted)">—</span>') + '</td>' +
+        '<td class="fn">' + (extras || '<span style="color:var(--muted)">—</span>') + '</td>' +
+        '<td class="st">' + badge + '</td>' +
+      '</tr>';
+    }).join("");
+
+    tbody.querySelectorAll("tr").forEach(function(tr){
+      tr.addEventListener("click", function(){
+        selectPin(parseInt(tr.getAttribute("data-pin"), 10));
+      });
+      tr.addEventListener("keydown", function(ev){
+        if(ev.key === "Enter" || ev.key === " "){
+          ev.preventDefault();
+          selectPin(parseInt(tr.getAttribute("data-pin"), 10));
+        }
+      });
+    });
+  }
+
+  /* ---------------- 导出 ---------------- */
+  function download(name, text, type){
+    var isCsv = !type || type.indexOf("csv") !== -1;
+    var blob = new Blob([(isCsv ? "\ufeff" : "") + text], {type: type || "text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function csvCell(v){
+    return '"' + String(v).replace(/"/g, '""') + '"';
+  }
+
+  function exportPinCsv(){
+    var out = "脚号,端口,端口结构,复用功能,附加功能,核对状态,备注\n";
+    PINS.concat([EPAD]).forEach(function(p){
+      var st = stOf(p.pin);
+      out += [p.pin === 0 ? "EPAD" : p.pin, p.name, p.port, p.af.join(" / "), p.extra.join(" / "),
+        st === "ok" ? "已确认" : st === "q" ? "存疑" : "未核对", noteOf(p.pin)].map(csvCell).join(",") + "\n";
+    });
+    download("PY32T020F45U7-B_QFN20_引脚功能表.csv", out);
+    toast("引脚表 CSV 已导出");
+  }
+
+  function exportAllocCsv(){
+    var out = "需求,端口,脚号,映射功能\n";
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      var p = n ? byPin[n] : null;
+      var fn = "";
+      if(p && r.test){
+        var hit = p.af.concat(p.extra).filter(function(name){ return r.test.test(name); })[0];
+        fn = hit || "";
+      }
+      out += [r.label, p ? p.name : "", n ? ("Pin" + n) : "", fn].map(csvCell).join(",") + "\n";
+    });
+    download("PY32T020F45U7-B_QFN20_分配方案.csv", out);
+    toast("分配方案 CSV 已导出");
+  }
+
+  function buildReport(){
+    var ok = 0, q = 0;
+    ALL.forEach(function(p){ var s = stOf(p.pin); if(s === "ok") ok++; else if(s === "q") q++; });
+    var lines = [];
+    lines.push("# PY32T020F45U7-B（QFN20）引脚核对记录");
+    lines.push("");
+    lines.push("- 生成时间：" + nowStamp());
+    lines.push("- 数据依据：PY32T020-B 系列数据手册 V2.2（图 3-10 QFN20 Pinout4、表 3-2 引脚定义）");
+    lines.push("- 核对进度：已确认 " + ok + " / 存疑 " + q + " / 共 " + ALL.length + " 项");
+    lines.push("- 调试口选项：option1[1:0] = " + optByte + "（" + [OPTION_MAP[optByte].PF3 === "SWCLK" ? "PF3=SWCLK" : "", OPTION_MAP[optByte].PF4 === "SWDIO" ? "PF4=SWDIO" : "", OPTION_MAP[optByte].PA13 === "SWDIO" ? "PA13=SWDIO" : "", OPTION_MAP[optByte].PA14 === "SWCLK" ? "PA14=SWCLK" : ""].filter(Boolean).join("，") + "）");
+    lines.push("");
+    lines.push("## 逐脚核对");
+    lines.push("");
+    lines.push("| 脚号 | 端口 | 复用功能 | 附加功能 | 状态 | 备注 |");
+    lines.push("| --- | --- | --- | --- | --- | --- |");
+    ALL.forEach(function(p){
+      var st = stOf(p.pin);
+      var stTxt = st === "ok" ? "已确认" : st === "q" ? "存疑" : "未核对";
+      var note = noteOf(p.pin).replace(/\n/g, " ").replace(/\|/g, "/");
+      lines.push("| " + (p.pin === 0 ? "EPAD" : p.pin) + " | " + p.name + " | " + (p.af.join(" ") || "—") +
+        " | " + (p.extra.join(" ") || "—") + " | " + stTxt + " | " + (note || "—") + " |");
+    });
+    lines.push("");
+    lines.push("## 当前分配");
+    lines.push("");
+    lines.push("| 需求 | 端口 | 脚号 | 提示 |");
+    lines.push("| --- | --- | --- | --- |");
+    REQS.forEach(function(r){
+      var n = alloc[r.id];
+      var p = n ? byPin[n] : null;
+      var warn = p ? (debugRoleOf(p.name) || (p.pin === 17 ? "NRST" : "")) : "";
+      lines.push("| " + r.label + " | " + (p ? p.name : "未配置") + " | " + (n ? ("Pin" + n) : "—") + " | " + (warn || "—") + " |");
+    });
+    lines.push("");
+    lines.push("## 待复核项");
+    lines.push("");
+    CHECKS.forEach(function(c, i){ lines.push((i+1) + ". **" + c.t + "** — " + c.d); });
+    lines.push("");
+    lines.push("> 本记录由引脚核对图生成，仍需按手册原文逐项确认后再用于投板。");
+    return lines.join("\n");
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve();
+      }catch(e){ reject(e); }
+    });
+  }
+
+  function exportReport(){
+    var md = buildReport();
+    download("PY32T020F45U7-B_QFN20_核对报告.md", md, "text/markdown;charset=utf-8");
+    copyText(md).then(function(){
+      toast("报告已下载，并已复制到剪贴板");
+    }).catch(function(){
+      toast("报告已下载（剪贴板不可用）");
+    });
+  }
+
+  /* ---------------- 待复核 ---------------- */
+  function renderChecks(){
+    document.getElementById("checks").innerHTML = CHECKS.map(function(c, i){
+      return '<div class="check"><span class="n">' + (i+1) + '</span><div><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></div></div>';
+    }).join("");
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  function applyDefaults(){
+    REQS.forEach(function(r){ alloc[r.id] = r.def; });
+  }
+
+  function restoreHash(){
+    var m = /pin=(\d+)/.exec(window.location.hash || "");
+    if(m){
+      var n = parseInt(m[1], 10);
+      if(n === 0 || byPin[n]) sel = n;
+    }
+  }
+
+  function init(){
+    applyDefaults();
+    restoreHash();
+
+    renderPkg();
+    renderFilters();
+    renderChecks();
+    buildAlloc();
+    renderDetail();
+    renderProgress();
+    renderTable();
+    checkAlloc();
+
+    document.getElementById("search").addEventListener("input", function(e){
+      query = e.target.value;
+      var n = Object.keys(searchHits()).length;
+      var hint = document.getElementById("searchhint");
+      hint.innerHTML = query.trim()
+        ? (n ? "匹配 <b>" + n + "</b> 个引脚：" + Object.keys(searchHits()).map(function(k){ return k; }).sort(function(a,b){ return a-b; }).map(function(k){
+            var p = byPin[+k];
+            return p ? ("Pin" + k + " " + p.name) : "EPAD";
+          }).join("、")
+           : "无匹配引脚，试试 UART / TK_IN / TIM1 / ADC")
+        : "";
+      applyPadStates();
+    });
+
+    document.getElementById("clearSearch").addEventListener("click", function(){
+      document.getElementById("search").value = "";
+      query = "";
+      document.getElementById("searchhint").textContent = "";
+      applyPadStates();
+    });
+
+    document.getElementById("clearFilters").addEventListener("click", function(){
+      filters = {};
+      specFilter = null;
+      renderFilters();
+      applyPadStates();
+    });
+
+    document.getElementById("optbyte").addEventListener("change", function(e){
+      optByte = e.target.value;
+      buildAlloc();
+      checkAlloc();
+    });
+
+    document.getElementById("btnResetAlloc").addEventListener("click", function(){
+      applyDefaults();
+      buildAlloc();
+      checkAlloc();
+      toast("已恢复推荐方案");
+    });
+
+    document.getElementById("btnClearAlloc").addEventListener("click", function(){
+      REQS.forEach(function(r){ alloc[r.id] = 0; });
+      buildAlloc();
+      checkAlloc();
+      toast("已清空全部分配");
+    });
+
+    document.getElementById("btnCsvPins").addEventListener("click", exportPinCsv);
+    document.getElementById("btnCsvAlloc").addEventListener("click", exportAllocCsv);
+    document.getElementById("btnReport").addEventListener("click", exportReport);
+    document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
+
+    document.querySelectorAll("#tbl thead th button").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-k");
+        if(sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = true; }
+        renderTable();
+      });
+    });
+
+    renderProgress();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
